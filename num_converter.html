@@ -173,10 +173,10 @@
                 </div>
 
                 <!-- F64 Compact Table -->
-                <div class="grid grid-cols-3 gap-2 text-[10px] mono text-slate-400 bg-slate-900/50 p-2 rounded">
+                <div class="grid grid-cols-2 gap-2 text-[10px] mono text-slate-400 bg-slate-900/50 p-2 rounded">
                     <div><span class="text-red-400">S:</span> <span id="f64-tbl-s-bin" class="text-slate-200">0</span> (<span id="f64-tbl-s-dec">+</span>)</div>
                     <div><span class="text-green-400">E:</span> <span id="f64-tbl-e-dec" class="text-slate-200">0</span> (<span id="f64-true-exp">-1023</span>)</div>
-                    <div class="truncate"><span class="text-blue-400">M:</span> <span id="f64-tbl-m-dec" class="text-slate-200">0</span></div>
+                    <div class="col-span-2 break-all"><span class="text-blue-400">M:</span> <span id="f64-tbl-m-dec" class="text-slate-200">0</span></div>
                 </div>
             </div>
 
@@ -352,7 +352,7 @@
 
             document.getElementById('f64-vis-s').textContent = s;
             document.getElementById('f64-vis-e').textContent = e;
-            document.getElementById('f64-vis-m').textContent = m.substring(0, 16) + '..';
+            document.getElementById('f64-vis-m').textContent = m;
 
             document.getElementById('f64-tbl-s-bin').textContent = s;
             document.getElementById('f64-tbl-s-dec').textContent = s === '0' ? '+' : '-';
@@ -363,7 +363,7 @@
             document.getElementById('f64-true-exp').textContent = trueExp;
 
             let mVal = BigInt('0b' + m);
-            document.getElementById('f64-tbl-m-dec').textContent = mVal.toString().substring(0, 8) + '..';
+            document.getElementById('f64-tbl-m-dec').textContent = mVal.toString();
         }
         f64Dec.addEventListener('input', () => updateF64('dec'));
         f64Hex.addEventListener('input', () => updateF64('hex'));

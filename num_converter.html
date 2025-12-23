@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Numerical Converter</title>
+    <title>OmniConverter & Python Shell</title>
     <!-- Tailwind CSS for styling -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Pyodide for Python support -->
@@ -191,7 +191,7 @@
             </div>
 
             <!-- Terminal Output Area -->
-            <div id="term-output" class="flex-grow p-3 font-mono text-xs md:text-sm overflow-y-auto text-slate-300 break-all whitespace-pre-wrap leading-relaxed">
+            <div id="term-output" class="flex-grow p-3 font-mono text-xs md:text-sm overflow-y-auto text-slate-300 break-words whitespace-pre-wrap leading-relaxed cursor-text select-text">
                 <div class="text-slate-500 mb-2">Initialize Python environment to start...</div>
             </div>
 
@@ -480,8 +480,11 @@ print("Type commands below.")
         window.addEventListener('load', initPython);
 
         // Click outside terminal to focus input if in terminal area
-        document.querySelector('.lg\\:col-span-5').addEventListener('click', () => {
-             if(!termInput.disabled) termInput.focus();
+        document.querySelector('.lg\\:col-span-5').addEventListener('click', (e) => {
+             const isSelecting = window.getSelection().toString().length > 0;
+             if (!isSelecting && !termInput.disabled) {
+                 termInput.focus();
+             }
         });
 
     </script>
